@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+results/
+work/
+*.npy
+*.npz
+*.pt
+*.docx
+.DS_Store
+Thumbs.db

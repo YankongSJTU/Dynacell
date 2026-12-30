@@ -1,0 +1,20 @@
+name: cell-dynamics-twin
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pytorch=2.4.0
+  - torchvision=0.19.0
+  - pytorch-cuda=12.1
+  - numpy=2.1
+  - scipy=1.15
+  - scikit-learn=1.7
+  - opencv=4.10
+  - tifffile
+  - matplotlib=3.10
+  - statsmodels
+  - lifelines
+  - pillow
+  - pandas

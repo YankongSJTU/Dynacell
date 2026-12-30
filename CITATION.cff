@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Biophysics-Constrained Quantification and Representation of Cellular Dynamics from Unlabelled Time-Lapse Microscopy"
+type: software
+authors:
+  # TODO: replace with the full author list of the paper
+  - name: "YankongSJTU"
+    affiliation: "Shanghai Jiao Tong University"
+version: "1.0.0"
+date-released: "2026-12-30"
+license: MIT
+repository-code: "https://github.com/YankongSJTU/cell-dynamics-twin"
