@@ -14,9 +14,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import f12d_derive  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
-RES15 = os.environ.get("F15_RES", "results/f15")
-R = f12d_derive.load(RES15, os.environ.get("F12D_RES", "results/f12d"))
-OUT = os.environ.get("F15_TABLES_OUT", "paper/tables_v3.md")
+RES15 = os.environ.get("F15_RES", r"E:\4d\results\f15")
+R = f12d_derive.load(RES15, os.environ.get("F12D_RES", r"E:\4d\results\f12d"))
+OUT = os.environ.get("F15_TABLES_OUT", r"E:\4d\paper\tables_v3.md")
 A, P, FS, ST, X = R["arms"], R["paired"], R["fewshot"], R["staging"], R.get("expA", {})
 HZ = [24, 36, 48, 60, 72]
 

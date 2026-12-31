@@ -10,8 +10,8 @@ import matplotlib.pyplot as plt
 import matplotlib.image as mpimg
 from matplotlib.gridspec import GridSpec
 
-OUT_DIR = os.environ.get("PAPER_DIR", "paper")      # 2026-12-28: renderable on XF as well
-RES_DIR = os.environ.get("RES_DIR", "results")
+OUT_DIR = os.environ.get("PAPER_DIR", r"E:\4d\paper")      # 2026-12-28: renderable on XF as well
+RES_DIR = os.environ.get("RES_DIR", r"E:\4d\results")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 plt.rcParams.update({

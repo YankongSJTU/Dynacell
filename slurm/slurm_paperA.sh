@@ -44,8 +44,9 @@ cp -f $V/fig_twin_nebd.png $P/fig5_twin_nebd.png 2>/dev/null || true
 [ -f $P/fig6_cross_species_oocytor.png ] || cp -f $V/fig5_cross_species_oocytor.png $P/fig6_cross_species_oocytor.png 2>/dev/null || true
 # Figure 7 = the recomposed human-cohort figure from slurm_paperA_figs.sh (fall back to the v4 fig8 if it has not been made yet)
 if [ ! -f $P/fig7_tier12_human.png ] || [ "${FORCE_FIG7:-0}" = "1" ]; then cp -f $V/fig8_expAB.png $P/fig7_tier12_human.png 2>/dev/null || true; fi
-# Figure 8 = the compact audit figure (slurm_paperA_figs.sh) when available, else the full v4 fig6
-if [ -f $V/fig8_causal_audit_compact.png ]; then cp -f $V/fig8_causal_audit_compact.png $P/fig8_causal_audit.png; else cp -f $V/fig6_causal_audit.png $P/fig8_causal_audit.png; fi
+# Figure 10 = the compact audit figure (slurm_paperA_figs.sh) when available, else the full v4 fig6  (12-31: the audit is Figure 10; 8/9 are the full-cycle figures)
+if [ -f $V/fig8_causal_audit_compact.png ]; then cp -f $V/fig8_causal_audit_compact.png $P/fig10_causal_audit.png; else cp -f $V/fig6_causal_audit.png $P/fig10_causal_audit.png; fi
+rm -f $P/fig8_causal_audit.png
 cp -f $V/fig6_causal_audit.png $P/figS7_causal_audit_full.png 2>/dev/null || true
 cp -f $V/fig4_sota_zstack_seeds.png $P/figS3_sota_standard.png 2>/dev/null || true
 cp -f $V/figS3_clinical_transductive.png $P/figS4_clinical_transductive.png 2>/dev/null || true
@@ -58,16 +59,22 @@ export UNIFIED=$PWD/$S/unified_results.json F15_DEC_CSV=$PWD/$S/table_f15c_xspec
 export CUSTOM_SENTENCES=$PWD/$P/custom_sentences.json PAPER_DIR=$PWD/$P
 export F12G_DIR=$PWD/results/f12g
 export F16_DIR=$PWD/results/f16                                                     # 2026-12-28 review (f16_derive)
+export F17_DIR=$PWD/results/f17                                                     # 2026-12-31 full-cycle Nantes analysis (f17_derive)
 export V4_TEMPLATE=$PWD/$V/manuscript_v4_template.md TABLES_V4=$PWD/$V/tables_v4.md V4_FIGSPECS=$PWD/$V/fig_specs.json
 export A_TEMPLATE=$PWD/$P/manuscript_A_template.md TABLES_A=$PWD/$P/tables_A.md A_FIGSPECS=$PWD/$P/fig_specs.json
+export A_SUPP_TEMPLATE=$PWD/$P/manuscript_A_supp_template.md                                              # 12-30: supplementary materials as a separate file
 export F15_TABLES=$PWD/$P/tables_A.md F15_TEMPLATE=$PWD/$P/manuscript_A_template.md
 export F15_OUT_MD=$PWD/$P/manuscript_A.md F15_OUT_DOCX=$PWD/$P/manuscript_A.docx
 echo "[paper_A] node $(hostname)  $(date +%T)"
-echo "--- 1/4 custom sentences"; $PY -I scripts/f15_sentences.py || { echo "sentences FAILED"; exit 1; }
-echo "--- 2/4 paper-A template, tables, fig_specs"; $PY -I scripts/make_paperA_template.py || { echo "template FAILED"; exit 1; }
-echo "--- 3/4 fill placeholders"; $PY -I scripts/fill_manuscript.py || { echo "fill FAILED"; exit 1; }
-echo "--- 4/4 docx";             $PY -I scripts/build_paper_docx.py || { echo "docx FAILED"; exit 1; }
+echo "--- 0/6 full-cycle figures (Figure 8, 9, S8 from results/f17)"; PAPER_DIR=$PWD/$P $PY -I scripts/step_f17_figs.py || { echo "f17 figures FAILED"; exit 1; }
+echo "--- 1/6 custom sentences"; $PY -I scripts/f15_sentences.py || { echo "sentences FAILED"; exit 1; }
+echo "--- 2/6 paper-A templates (main + supplementary), tables, fig_specs"; $PY -I scripts/make_paperA_template.py || { echo "template FAILED"; exit 1; }
+echo "--- 3/6 fill placeholders"; $PY -I scripts/fill_manuscript.py || { echo "fill FAILED"; exit 1; }
+echo "--- 4/6 docx";             $PY -I scripts/build_paper_docx.py || { echo "docx FAILED"; exit 1; }
+echo "--- 5/6 supplementary: fill placeholders"; F15_TEMPLATE=$A_SUPP_TEMPLATE F15_OUT_MD=$PWD/$P/manuscript_A_supp.md $PY -I scripts/fill_manuscript.py || { echo "supp fill FAILED"; exit 1; }
+echo "--- 6/6 supplementary docx";            F15_TEMPLATE=$A_SUPP_TEMPLATE F15_OUT_MD=$PWD/$P/manuscript_A_supp.md F15_OUT_DOCX=$PWD/$P/manuscript_A_supp.docx $PY -I scripts/build_paper_docx.py || { echo "supp docx FAILED"; exit 1; }
 echo "--- unresolved placeholders in manuscript_A.md:"; grep -o "{{[^}]*}}\|\[PENDING[^]]*\]" $P/manuscript_A.md | sort | uniq -c | head -40
+echo "--- unresolved placeholders in manuscript_A_supp.md:"; grep -o "{{[^}]*}}\|\[PENDING[^]]*\]" $P/manuscript_A_supp.md | sort | uniq -c | head -40
 echo "--- MISSING keys reported by fill (see the .err log):"; grep -c "MISSING" logs/slurm_paper_A_${SLURM_JOB_ID:-0}.err 2>/dev/null || true
 ls -la $P
 echo PAPER-A-DONE

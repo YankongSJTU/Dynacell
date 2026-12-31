@@ -103,7 +103,7 @@ def solver_table(F):
             ("charbonnier", 10.0, 1.0, 0.0, "Charbonnier, $\\lambda_S = 10$, $\\delta = 1.0$ rms(ω)"), ("charbonnier", 10.0, 0.5, 0.0, "Charbonnier, $\\lambda_S = 10$, $\\delta = 0.5$ rms(ω)"),
             ("charbonnier", 3.0, 1.0, 0.0, "Charbonnier, $\\lambda_S = 3$, $\\delta = 1.0$ rms(ω)"), ("snr", 3.0, 0.0, 1.0, "SNR-adaptive, $\\lambda_S = 3$, $\\beta = 1$"),
             ("both", 10.0, 0.5, 0.5, "Charbonnier + SNR-adaptive, $\\lambda_S = 10$")]
-    lines = ["Table S10. The Stokes penalty on the three synthetic movies of Figure 3a (same inputs, same metrics; cosine with the true flow and rms-speed ratio "
+    lines = ["Table S11. The Stokes penalty on the three synthetic movies of Figure 3a (same inputs, same metrics; cosine with the true flow and rms-speed ratio "
              "inside the membrane, divergence energy, forward/backward consistency, temporal coherence, cost per frame pair on one A800). A Charbonnier penalty "
              "sqrt((Δψ)² + δ²) is solved by iteratively reweighted least squares (two reweightings per warp, δ a fraction of the rms vorticity of the current estimate); "
              "the SNR-adaptive weight lowers $\\lambda_S$ where the image gradient is strong. All penalties keep the published mechanics twin as reference: the "
@@ -142,7 +142,7 @@ def solver_sentence(F):
     snr = get("snr", 3.0, 0.0, 1.0)
     a300_ref = next(x for x in S["amp300"]["rows"] if x["method"] == "quad" and x["lam_s"] == 3.0)
     a300_ch = next(x for x in S["amp300"]["rows"] if x["method"] == "charbonnier" and x["lam_s"] == 10.0 and x["delta_frac"] == 0.5)
-    return (f"Is the {100 * (1 - ref['speed_ratio']):.0f} % amplitude loss on the hard movie caused by the quadratic form of the penalty? Table S10 replaces "
+    return (f"Is the {100 * (1 - ref['speed_ratio']):.0f} % amplitude loss on the hard movie caused by the quadratic form of the penalty? Table S11 replaces "
             f"$\\lambda_S |\\Delta\\psi|^2$ by a Charbonnier penalty solved with iteratively reweighted least squares, and by a spatially adaptive $\\lambda_S$ that is "
             f"lower where the image gradient is strong. On clean data the robust penalty removes the small residual bias at equal direction accuracy "
             f"(vortex 300: cosine {a300_ch['cos']:.3f} / speed ratio {a300_ch['speed_ratio']:.2f} against {a300_ref['cos']:.3f} / {a300_ref['speed_ratio']:.2f}). "
@@ -351,7 +351,7 @@ def distill_table(F):
     A, Rc, N, E = F.get("arms", {}), F.get("recon", {}), F.get("nebd", {}).get("res", {}), F.get("expA", {}).get("models", {})
     if not Rc or not A:
         return None
-    lines = ["Table S11. The auxiliary head's targets, compared head-to-head: the published image-cue head (`phys+dyn`, 20k steps, three seeds) against direct distillation of the mechanics twin's outputs "
+    lines = ["Table S12. The auxiliary head's targets, compared head-to-head: the published image-cue head (`phys+dyn`, 20k steps, three seeds) against direct distillation of the mechanics twin's outputs "
              "(Section 4.3, Experiment H; three seeds, with and without background masking; seed 0 with the scalar-head weight reduced) and the two architecture pilots (seed 0). "
              "Same protocol throughout: tube-90 % / causal-12 reconstruction PSNR on the frozen 141 test embryos (last step), zero-shot cross-species speed and age $r$ on 466 mouse oocytes "
              "(ensemble = mean of the three seeds' out-of-fold predictions, movie-cluster bootstrap CI), NEBD read-out $r_{\\mathrm{resid}}$ after removing the population time course, and the "
@@ -515,7 +515,7 @@ def sentences(F):
     S = {}
     S["readout_sentence"] = readout_sentence(F)
     S["solver_robust_sentence"] = solver_sentence(F)
-    S["TABLE_S10"] = solver_table(F)
+    S["TABLE_S11"] = solver_table(F)
     S["fair_timing_sentence"] = timing_sentence(F)
     S["distill_sentence"] = arms_sentence(F)
     S["distill_paragraph"] = distill_paragraph(F)
@@ -523,7 +523,7 @@ def sentences(F):
     S["distill_limitation_sentence"] = distill_limitation_sentence(F)
     S["pilot_paragraph"] = pilot_paragraph(F)
     S["pilot_limitation_sentence"] = pilot_limitation_sentence(F)
-    S["TABLE_S11"] = distill_table(F)
+    S["TABLE_S12"] = distill_table(F)
     S["TABLE_S7"] = table_s7(F)
     S["expc_paragraph"] = expc_paragraph(F)
     S["TABLE5_60K"] = expc_table(F)
@@ -532,7 +532,7 @@ def sentences(F):
 
 if __name__ == "__main__":
     import sys
-    F = load(sys.argv[1] if len(sys.argv) > 1 else "results/f16")
+    F = load(sys.argv[1] if len(sys.argv) > 1 else r"E:\4d\results\f16")
     for k, v in sentences(F).items():
         print(f"--- {k}\n{v}\n")
     for r in table1_rows(F):

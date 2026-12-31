@@ -57,9 +57,11 @@ Every number in the paper is produced by the scripts above under one configurati
 | 4.4 NEBD read-back | `step_f12g_twin_nebd.py` |
 | 4.5 Cross-species zero-shot, decoder refit | `step_f12c_oocytor_zeroshot.py`, `step_f15c_xspecies_decoder.py --ckpt <60k encoder>` + `step_f16h_merge_expc.py` |
 | 4.6 Human cohort (Experiment A) | `slurm_f15a_cache.sh` → `slurm_f15a_tier12.sh`; read-out: `step_f16f_expA60k.py` |
-| 4.7 Audit | `slurm_f12d_nested.sh`, `slurm_f12d_cut.sh`, `slurm_f12e_cut_eval.sh`, `step_f12e_honest_downstream.py`, `audit_f12b_strict_causal.py` |
+| 4.7 Label-free timeline of human pre-implantation development (Figure 8, Table S13) | `slurm_f17_cache.sh` (→ `step_f17a_full_cache.py`) → `slurm_f17_full.sh` (→ `step_f17b_full_tier12.py`) → `step_f17c_analysis.py` → `f17_derive.py`, `step_f17_figs.py` |
+| 4.8 Do the dynamics forecast the next event? (Figure 9, Table 4) | `step_f17c_analysis.py` (Cox / per-transition tests) → `f17_derive.py`, `step_f17_figs.py` |
+| 4.9 Audit | `slurm_f12d_nested.sh`, `slurm_f12d_cut.sh`, `slurm_f12e_cut_eval.sh`, `step_f12e_honest_downstream.py`, `audit_f12b_strict_causal.py` |
 
-Set `F1D_PROJ` (project root), `F1D_BASE` (data root) and, where a script reads results, the `F15_RES` / `F12D_RES` / `F16_DIR` environment variables described in the script headers.
+Set `F1D_PROJ` (project root), `F1D_BASE` (data root) and, where a script reads results, the `F15_RES` / `F12D_RES` / `F16_DIR` / `F17_DIR` environment variables described in the script headers.
 
 ## What is not included
 

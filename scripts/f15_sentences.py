@@ -6,11 +6,11 @@ import sys
 import numpy as np
 
 sys.stdout.reconfigure(encoding="utf-8")
-RES15 = os.environ.get("F15_RES", "results/f15")
+RES15 = os.environ.get("F15_RES", r"E:\4d\results\f15")
 R = json.load(open(os.path.join(RES15, "unified_results.json"), encoding="utf-8"))
 QC = json.load(open(os.path.join(RES15, "tier12_qc.json"), encoding="utf-8"))
 X = R.get("expA", {})
-out_path = os.environ.get("CUSTOM_SENTENCES", "paper/custom_sentences.json")
+out_path = os.environ.get("CUSTOM_SENTENCES", r"E:\4d\paper\custom_sentences.json")
 S = json.load(open(out_path, encoding="utf-8")) if os.path.exists(out_path) else {}
 
 
@@ -70,7 +70,7 @@ if t3 and t12 and both:
         f"{f3(t3.get('auc'))} to {f3(both.get('auc'))} (Δ {v.get('auc_diff', 0):+.3f}, DeLong p = {pp(v.get('auc_p'))}) while {'leaving' if abs(v.get('tb_diff', 0)) < 0.15 else 'worsening'} the `tB` MAE "
         f"({f3(t3.get('tb'))} → {f3(both.get('tb'))} h, Δ {v.get('tb_diff', 0):+.3f}, p = {pp(v.get('tb_p'))}). On this subset and with the 20k-step encoder, morphokinetics remain the strongest single block (AUC {f3(mo.get('auc'))}, `tB` {f2(mo.get('tb'))} h); "
         f"adding Tier-1/2 features to them does not help (AUC {f3(X.get('morpho+tier12', {}).get('auc'))}), and the three-way combination reaches AUC {f3(mall.get('auc'))} / `tB` {f2(mall.get('tb'))} h "
-        f"(vs. the Tier-3 feature alone: Δ {vm.get('auc_diff', 0):+.3f}, p {pp(vm.get('auc_p'))}), still below morphokinetics here (standard protocol; the 60k-step model does not reach parity with them once evaluated leak-free, Section 4.7). The honest conclusion is that the Tier-1/2 operators run label-free on the human cohort with valid physics (QC above) and that their "
+        f"(vs. the Tier-3 feature alone: Δ {vm.get('auc_diff', 0):+.3f}, p {pp(vm.get('auc_p'))}), still below morphokinetics here (standard protocol; the 60k-step model does not reach parity with them once evaluated leak-free, Section 4.9). The honest conclusion is that the Tier-1/2 operators run label-free on the human cohort with valid physics (QC above) and that their "
         f"measurements are readable from the Tier-3 latent space, but as *hand-engineered ≤48 h summaries* they add only a small, {'non-significant' if (v.get('auc_p', 1) > 0.05) else 'significant'} increment on top of the learned representation."
     )
     sp_r = X["readout"]["models"]["f12c_phys_dyn_20k"]["speed"]["r"] if X.get("readout") and "speed" in X["readout"]["models"].get("f12c_phys_dyn_20k", {}) else None

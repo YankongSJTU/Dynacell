@@ -18,11 +18,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import f12d_derive  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
-RES15 = os.environ.get("F15_RES", "results/f15")
-RES16 = os.environ.get("F16_RES", "results/f16")   # review 2026-12-28: Exp A read-out with the 60k seeds (step_f16f_expA60k.py)
-OUT_DIR = os.environ.get("PAPER_DIR", "paper")
+RES15 = os.environ.get("F15_RES", r"E:\4d\results\f15")
+RES16 = os.environ.get("F16_RES", r"E:\4d\results\f16")   # review 2026-12-28: Exp A read-out with the 60k seeds (step_f16f_expA60k.py)
+OUT_DIR = os.environ.get("PAPER_DIR", r"E:\4d\paper")
 os.makedirs(OUT_DIR, exist_ok=True)
-R = f12d_derive.load(RES15, os.environ.get("F12D_RES", "results/f12d"))
+R = f12d_derive.load(RES15, os.environ.get("F12D_RES", r"E:\4d\results\f12d"))
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans", "mathtext.fontset": "dejavusans", "figure.dpi": 300, "savefig.dpi": 300,
